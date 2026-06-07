@@ -1,0 +1,39 @@
+# Node / Frontend
+node_modules/
+dist/
+.env.local
+.env.*.local
+*.local
+
+# .NET / Backend
+bin/
+obj/
+*.user
+*.suo
+.vs/
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local artifacts
+.claude/
+
+# Azure
+.azure/
+
+# Publish
+publish/

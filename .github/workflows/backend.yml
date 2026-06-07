@@ -1,0 +1,40 @@
+name: Backend CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AppSecRadar/AppSecRadar.Server/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'AppSecRadar/AppSecRadar.Server/**'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore AppSecRadar/AppSecRadar.Server/AppSecRadar.Server.csproj
+
+      - name: Build
+        run: dotnet build AppSecRadar/AppSecRadar.Server/AppSecRadar.Server.csproj --no-restore -c Release
+
+      - name: Publish
+        run: dotnet publish AppSecRadar/AppSecRadar.Server/AppSecRadar.Server.csproj -c Release -o ./publish
+
+      - name: Deploy to Azure
+        if: github.ref == 'refs/heads/main'
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'appsec-radar-api'
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish
