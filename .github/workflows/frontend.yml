@@ -1,15 +1,9 @@
 name: Frontend CI/CD
 
+# Manual trigger only — does not run automatically on push.
+# Enable push/PR triggers once Vercel secrets are configured.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'AppSecRadar/appsec-radar.client/**'
-      - '.github/workflows/frontend.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'AppSecRadar/appsec-radar.client/**'
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:

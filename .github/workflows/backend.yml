@@ -1,15 +1,9 @@
 name: Backend CI/CD
 
+# Manual trigger only — does not run automatically on push.
+# Enable push/PR triggers once Azure secrets are configured.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'AppSecRadar/AppSecRadar.Server/**'
-      - '.github/workflows/backend.yml'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'AppSecRadar/AppSecRadar.Server/**'
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
